@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLD FLAME · Charcoal Shawarma, Mysuru</title>
+<meta name="description" content="Charcoal-grilled chicken shawarma, rolled to order on Gokulam Main Road, Mysuru. Open till midnight.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Ccircle%20cx='100'%20cy='100'%20r='92'%20fill='%230a0a08'%20stroke='%23ffd400'%20stroke-width='14'/%3E%3Crect%20x='14'%20y='86'%20width='172'%20height='30'%20fill='%23ffd400'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ========== SVG DEFS: badge + the white-key filter ========== -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <!--
+      WHITE KEY. The source clip is a studio turntable render on a flat
+      near-white ground (measured: never darker than luma 243). This filter
+      turns that ground into alpha without touching the food's colour, and
+      without canvas/getImageData — so the page still works opened straight
+      off the disk as a file:// URL.
+
+        row 4 of the matrix sets  A = 1 - luma   (RGB passes through)
+        feFuncA then steepens that into a hard key with a soft edge ramp:
+          luma >= 242  ->  alpha 0   (background, gone)
+          luma <= 234  ->  alpha 1   (food + paper, solid)
+      Only ~0.2% of the clip's pixels fall between those two, and they are
+      exactly the antialiased rim, which is what the ramp is for.
+
+      The trailing feComposite is not optional. A = 1 - luma treats the fully
+      transparent pixels around the video (luma 0) as alpha 1, which paints
+      the entire filter region solid black. Compositing "in" against
+      SourceGraphic clips the result back to where the video actually is.
+    -->
+    <filter id="whitekey" color-interpolation-filters="sRGB"
+            x="0%" y="0%" width="100%" height="100%">
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        -0.2126 -0.7152 -0.0722 0 1" result="keyed"/>
+      <feComponentTransfer in="keyed" result="stepped">
+        <feFuncA type="linear" slope="31.85" intercept="-1.624"/>
+      </feComponentTransfer>
+      <feComposite in="stepped" in2="SourceGraphic" operator="in"/>
+    </filter>
+
+    <symbol id="gf-badge" viewBox="0 0 200 200">
+      <clipPath id="gf-clip"><circle cx="100" cy="100" r="86"/></clipPath>
+      <circle cx="100" cy="100" r="85" fill="#0a0a08"/>
+      <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="11"/>
+      <g clip-path="url(#gf-clip)" fill="currentColor">
+        <path d="M36 64 Q100 34 164 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <g>
+          <rect x="52" y="74.6" width="36" height="5.6" rx="2.8"/>
+          <rect x="86" y="66" width="14" height="3.9" rx="1.95"/>
+          <rect x="86" y="75.4" width="14" height="3.9" rx="1.95"/>
+          <rect x="86" y="84.8" width="14" height="3.9" rx="1.95"/>
+        </g>
+        <g transform="translate(200,0) scale(-1,1)">
+          <rect x="52" y="74.6" width="36" height="5.6" rx="2.8"/>
+          <rect x="86" y="66" width="14" height="3.9" rx="1.95"/>
+          <rect x="86" y="75.4" width="14" height="3.9" rx="1.95"/>
+          <rect x="86" y="84.8" width="14" height="3.9" rx="1.95"/>
+        </g>
+        <rect x="0" y="96" width="200" height="31"/>
+        <text x="100" y="119.4" text-anchor="middle" fill="#0a0a08"
+              font-family="'Barlow Condensed','Arial Narrow',sans-serif"
+              font-size="27" font-weight="700" letter-spacing="0.6">GOLD FLAME</text>
+        <g>
+          <rect x="70" y="142.4" width="42" height="5.4" rx="2.7"/>
+          <ellipse cx="123" cy="145.1" rx="13.5" ry="9.4"/>
+        </g>
+        <path d="M40 160 Q100 186 160 160" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+
+<!-- ========== THE ROLL ==========
+     One object. Not a section. It leads the first viewport, then docks to
+     the side and rides the whole page, turning with total scroll progress.
+     Retires before the footer so it never sits on top of the links. -->
+<div class="roll" id="roll" aria-hidden="true">
+  <div class="roll__halo"></div>
+  <video class="roll__video" id="rollVideo"
+         src="assets/shawarma.mp4"
+         muted playsinline preload="auto"
+         disablepictureinpicture disableremoteplayback></video>
+</div>
+
+<div class="scrollcue" id="cue">
+  <span>SCROLL TO TURN</span>
+  <span class="scrollcue__bar"></span>
+</div>
+
+
+<main>
+
+  <!-- ---------- HERO ---------- -->
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <span class="badge" id="heroBadge">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Gold Flame logo"><use href="#gf-badge"/></svg>
+      </span>
+
+      <p class="eyebrow">Gokulam Main Road · Mysuru</p>
+
+      <h1 class="routed">Charcoal.<br>Rolled to<br>order.</h1>
+
+      <p class="lead">
+        Chicken off the coals, carved straight into fresh khubz and rolled at the
+        counter while you wait. Open till midnight, every day.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn--solid" href="tel:+919845639016">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v4a1 1 0 0 1-1.1 1A16.5 16.5 0 0 1 3.5 5.6 1 1 0 0 1 4.5 4.5z"/></svg>
+          Call the counter
+        </a>
+        <a class="btn btn--ghost" href="https://maps.google.com/?q=Gold+Flame+Gokulam+Main+Road+Mysuru" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Get directions
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ---------- THE PROOF ---------- -->
+  <section class="strip">
+    <div class="wrap">
+      <div class="panel panel--bolts reveal">
+        <p class="eyebrow">The coals</p>
+        <h2 class="routed routed--sm">Charcoal,<br>not a griddle.</h2>
+        <p class="body">
+          The chicken sits over real charcoal, not a flat-top. That is the whole
+          difference in the smell that reaches the road, and the one thing the
+          counter next door cannot copy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tube" aria-hidden="true"></div>
+
+  <section class="strip strip--right">
+    <div class="wrap">
+      <div class="panel panel--bolts reveal">
+        <p class="eyebrow">The roll</p>
+        <h2 class="routed routed--sm">Rolled tight,<br>never pre-made.</h2>
+        <p class="body">
+          Nothing sits under a lamp. The bread goes on the tawa, the meat is
+          carved off the spit, and the roll is closed in front of you. Paper at
+          the base, so it holds to the last bite.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tube" aria-hidden="true"></div>
+
+  <section class="strip">
+    <div class="wrap">
+      <div class="panel panel--bolts reveal">
+        <p class="eyebrow">The hour</p>
+        <h2 class="routed routed--sm">Open when<br>Gokulam isn't.</h2>
+        <p class="body">
+          One in the afternoon until midnight, seven days. When the rest of the
+          street has pulled its shutters down, the sign is still on.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ---------- THE COUNTER ---------- -->
+  <section class="strip" id="menu">
+    <div class="wrap">
+      <div class="panel panel--bolts reveal">
+        <p class="eyebrow">What the counter runs</p>
+        <h2 class="routed routed--sm">The board.</h2>
+
+        <ul class="tickets">
+          <li class="ticket ticket--hero">
+            <span>Charcoal Chicken Shawarma</span><b>the one to get</b>
+          </li>
+          <li class="ticket"><span>Chicken Shawarma</span></li>
+          <li class="ticket"><span>Charcoal Chicken</span></li>
+          <li class="ticket"><span>French Fries</span></li>
+          <li class="ticket"><span>Samosa</span></li>
+          <li class="ticket"><span>Mojitos &amp; Shakes</span></li>
+        </ul>
+
+        <p class="note">
+          Item prices are not published anywhere we could verify, so none are
+          printed here. Roughly ₹350 for two, per public listings.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ---------- VISIT: the one inverted panel on the page ---------- -->
+<section class="visit reveal" id="visit">
+  <div class="wrap visit__grid">
+    <div>
+      <p class="eyebrow eyebrow--dark">Come to the counter</p>
+      <h2 class="visit__title">39, Gokulam<br>Main Road.</h2>
+      <p class="visit__addr">
+        Vani Vilas Mohalla, Jayalakshmipuram,<br>
+        Mysuru, Karnataka 570002
+      </p>
+    </div>
+
+    <div class="visit__cols">
+      <div class="visit__col">
+        <h3>Hours</h3>
+        <p>Every day</p>
+        <p><b>1:00 PM – 12:00 AM</b></p>
+      </div>
+      <div class="visit__col">
+        <h3>Call</h3>
+        <p><a href="tel:+919845639016">+91 98456 39016</a></p>
+        <p><a href="tel:+919886634121">+91 98866 34121</a></p>
+      </div>
+      <div class="visit__col">
+        <h3>Delivery</h3>
+        <p><a href="#" rel="noopener">Swiggy</a></p>
+        <p><a href="#" rel="noopener">Zomato</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="foot" id="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <span class="foot__badge"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#gf-badge"/></svg></span>
+      <p class="foot__rating">4.2 ★ · 544 Google reviews</p>
+    </div>
+    <p class="foot__fine">
+      Shawarma · Charcoal Chicken · Fast Food · Shakes · Tea · Mojitos<br>
+      Delivery links are placeholders. Drop in the live Swiggy and Zomato URLs.
+    </p>
+  </div>
+</footer>
+
+<script src="scroll3d.js"></script>
+</body>
+</html>
