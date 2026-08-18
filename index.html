@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GOLD FLAME · Charcoal Shawarma, Mysuru</title>
-<meta name="description" content="Charcoal-grilled chicken shawarma, rolled to order on Gokulam Main Road, Mysuru. Open till midnight.">
+<meta name="description" content="Charcoal-grilled chicken shawarma, rolled to order in Gokulam and Rajiv Nagar, Mysuru. Open till midnight, every day.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,8 +79,68 @@
         <path d="M40 160 Q100 186 160 160" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
       </g>
     </symbol>
+
+    <!-- gallery glyphs: line art used when a photograph has not been dropped in -->
+    <g id="g-coals" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 62 h72"/>
+      <path d="M22 62 q6 -16 18 -16 q12 0 12 10 q10 -14 20 -6 q10 8 4 12"/>
+      <path d="M28 74 h44 M22 84 h56"/>
+    </g>
+    <g id="g-flame" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 14 q22 22 12 40 q-6 10 -14 6 q6 16 -6 22 q-16 8 -24 -8 q-8 -18 10 -34 q-2 14 8 16 q-8 -26 14 -42 z"/>
+    </g>
+    <g id="g-roll" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 12 h28 q6 0 6 8 v64 q0 8 -8 8 h-24 q-8 0 -8 -8 v-64 q0 -8 6 -8 z"/>
+      <path d="M30 46 q20 8 40 0 M30 58 q20 8 40 0"/>
+      <path d="M36 12 q14 8 28 0"/>
+    </g>
+    <g id="g-skewer" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 8 v84"/>
+      <path d="M50 22 q18 4 18 14 q0 10 -18 12 q-18 -2 -18 -12 q0 -10 18 -14 z"/>
+      <path d="M50 54 q16 4 16 12 q0 9 -16 10 q-16 -1 -16 -10 q0 -8 16 -12 z"/>
+    </g>
+    <g id="g-cup" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 26 h44 l-6 60 q-1 6 -8 6 h-16 q-7 0 -8 -6 z"/>
+      <path d="M26 40 h48"/>
+      <path d="M44 26 q-4 -14 6 -18 M56 26 q6 -10 0 -16"/>
+    </g>
+    <g id="g-fries" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 46 h40 l-5 44 h-30 z"/>
+      <path d="M30 46 h40 M34 62 h32"/>
+      <path d="M38 46 l2 -26 h7 l-2 26 M50 46 v-32 h7 v32 M62 46 l-2 -24 h7 l3 24"/>
+    </g>
   </defs>
 </svg>
+
+
+<!-- ========== NAVBAR ========== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Gold Flame, home">
+      <span class="brand__mark"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#gf-badge"/></svg></span>
+      <span class="brand__type">
+        <b>GOLD FLAME</b>
+        <i>Charcoal Shawarma · Mysuru</i>
+      </span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#about">About Us</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Branches</a>
+      <a class="btn btn--solid btn--sm" href="tel:+919845639016">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v4a1 1 0 0 1-1.1 1A16.5 16.5 0 0 1 3.5 5.6 1 1 0 0 1 4.5 4.5z"/></svg>
+        Call to order
+      </a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
 
 
 <!-- ========== THE ROLL ==========
@@ -101,107 +161,336 @@
 </div>
 
 
-<main>
+<main id="top">
 
   <!-- ---------- HERO ---------- -->
   <section class="hero">
-    <div class="wrap hero__inner">
-      <span class="badge" id="heroBadge">
-        <svg viewBox="0 0 200 200" role="img" aria-label="Gold Flame logo"><use href="#gf-badge"/></svg>
-      </span>
+    <div class="ember" aria-hidden="true"></div>
+    <div class="shell lane hero__inner">
+      <p class="eyebrow reveal">Gokulam · Rajiv Nagar · Mysuru</p>
 
-      <p class="eyebrow">Gokulam Main Road · Mysuru</p>
+      <h1 class="display reveal" style="--d:.06s">
+        <span>Charcoal</span>
+        <span class="hot">shawarma.</span>
+        <span class="display__sub">Rolled to order, never a griddle.</span>
+      </h1>
 
-      <h1 class="routed">Charcoal.<br>Rolled to<br>order.</h1>
-
-      <p class="lead">
-        Chicken off the coals, carved straight into fresh khubz and rolled at the
-        counter while you wait. Open till midnight, every day.
+      <p class="lead reveal" style="--d:.12s">
+        Chicken off real coals, carved straight into fresh rumali roti and rolled at the
+        counter while you wait. Two counters in Mysuru, open till midnight, every day.
       </p>
 
-      <div class="cta-row">
+      <div class="cta-row reveal" style="--d:.18s">
         <a class="btn btn--solid" href="tel:+919845639016">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v4a1 1 0 0 1-1.1 1A16.5 16.5 0 0 1 3.5 5.6 1 1 0 0 1 4.5 4.5z"/></svg>
-          Call the counter
+          Call to order
         </a>
-        <a class="btn btn--ghost" href="https://maps.google.com/?q=Gold+Flame+Gokulam+Main+Road+Mysuru" target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          Get directions
+        <a class="btn btn--ghost" href="#menu">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          View menu
         </a>
       </div>
+
+      <dl class="facts reveal" style="--d:.24s">
+        <div><dt>Google rating</dt><dd>4.2 ★</dd></div>
+        <div><dt>Reviews</dt><dd>544</dd></div>
+        <div><dt>Every day</dt><dd>1 PM – 12 AM</dd></div>
+      </dl>
     </div>
   </section>
 
 
-  <!-- ---------- THE PROOF ---------- -->
-  <section class="strip">
-    <div class="wrap">
-      <div class="panel panel--bolts reveal">
-        <p class="eyebrow">The coals</p>
-        <h2 class="routed routed--sm">Charcoal,<br>not a griddle.</h2>
-        <p class="body">
-          The chicken sits over real charcoal, not a flat-top. That is the whole
-          difference in the smell that reaches the road, and the one thing the
-          counter next door cannot copy.
-        </p>
+  <!-- ---------- MARQUEE ---------- -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Charcoal grilled</span><i>◆</i><span>Rolled to order</span><i>◆</i>
+      <span>Open till midnight</span><i>◆</i><span>Gokulam</span><i>◆</i>
+      <span>Rajiv Nagar</span><i>◆</i>
+      <span>Charcoal grilled</span><i>◆</i><span>Rolled to order</span><i>◆</i>
+      <span>Open till midnight</span><i>◆</i><span>Gokulam</span><i>◆</i>
+      <span>Rajiv Nagar</span><i>◆</i>
+    </div>
+  </div>
+
+
+  <!-- ---------- ABOUT ---------- -->
+  <section class="band" id="about">
+    <div class="shell lane">
+      <p class="eyebrow reveal">About us</p>
+      <h2 class="head reveal" style="--d:.05s">
+        The smell that reaches<br>the road is the<br><em>whole point.</em>
+      </h2>
+      <p class="body body--wide reveal" style="--d:.1s">
+        Mysore's first charcoal shawarma counter, in their own words &mdash; loved by
+        foodies, cherished by families. The chicken sits over real
+        charcoal, not a flat-top, and that single decision is what the counter next door
+        cannot copy. Nothing waits under a lamp: the bread goes on the tawa, the meat is
+        carved off the spit, and the roll is closed in front of you, paper at the base so
+        it holds to the last bite.
+      </p>
+
+      <div class="proof">
+        <article class="card reveal" style="--d:.06s">
+          <span class="card__k">The fire</span>
+          <h3>Real coals</h3>
+          <p>Charcoal, not a griddle. It is slower, it is harder to run, and it is the
+             reason the queue forms.</p>
+        </article>
+        <article class="card reveal" style="--d:.12s">
+          <span class="card__k">The counter</span>
+          <h3>Rolled to order</h3>
+          <p>Nothing pre-made, nothing held warm. The roll is built at the counter after
+             you ask for it.</p>
+        </article>
+        <article class="card reveal" style="--d:.18s">
+          <span class="card__k">The hour</span>
+          <h3>Open when Gokulam isn't</h3>
+          <p>One in the afternoon until midnight, seven days. When the street has pulled
+             its shutters down, the sign is still on.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <div class="tube" aria-hidden="true"></div>
 
-  <section class="strip strip--right">
-    <div class="wrap">
-      <div class="panel panel--bolts reveal">
-        <p class="eyebrow">The roll</p>
-        <h2 class="routed routed--sm">Rolled tight,<br>never pre-made.</h2>
-        <p class="body">
-          Nothing sits under a lamp. The bread goes on the tawa, the meat is
-          carved off the spit, and the roll is closed in front of you. Paper at
-          the base, so it holds to the last bite.
-        </p>
+  <!-- ---------- MENU ---------- -->
+  <section class="band band--rule" id="menu">
+    <div class="shell lane">
+      <p class="eyebrow reveal">What the counter runs</p>
+      <h2 class="head reveal" style="--d:.05s">The board.</h2>
+
+      <article class="signature reveal" style="--d:.1s">
+        <div class="signature__tag">The one to get</div>
+        <h3>Special Charcoal Chicken Shawarma</h3>
+        <p>Charcoal-heated sliced chicken rolled in rumali roti with the Gold Flame
+           special sauce. The house roll, and the one the queue forms for.</p>
+        <p class="signature__price">&#8377;120</p>
+      </article>
+
+      <div class="menu">
+
+        <section class="menu__group menu__group--wide reveal" style="--d:.06s">
+          <div class="menu__shot" style="--shot:url(&apos;assets/menu/charcoal.jpg&apos;)" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use href="#g-roll"/></svg>
+          </div>
+          <h3 class="menu__title">Charcoal Shawarma</h3>
+          <ul class="menu__list">
+            <li>
+              <span>Regular Chicken Shawarma<i>Charcoal heated sliced chicken rolled in rumali roti</i></span>
+              <b>&#8377;99</b>
+            </li>
+            <li>
+              <span>Special Charcoal Chicken Shawarma<i>With Gold Flame special sauce</i></span>
+              <b>&#8377;120</b>
+            </li>
+            <li>
+              <span>Peri Peri Charcoal Chicken Shawarma<i>Charcoal heated sliced chicken with peri peri</i></span>
+              <b>&#8377;120</b>
+            </li>
+            <li>
+              <span>Chipotle Charcoal Chicken Shawarma<i>Charcoal heated sliced chicken with chipotle</i></span>
+              <b>&#8377;120</b>
+            </li>
+            <li>
+              <span>Spicy Tabasco Charcoal Chicken Shawarma<i>Special tabasco flavour, rolled in rumali roti</i></span>
+              <b>&#8377;120</b>
+            </li>
+            <li>
+              <span>Egg Chicken Shawarma<i>Barbeque chicken with egg rolled in rumali roti</i></span>
+              <b>&#8377;130</b>
+            </li>
+            <li>
+              <span>Thousand Island Chicken Shawarma</span>
+              <b>&#8377;130</b>
+            </li>
+            <li>
+              <span>Chicken and Cheese Shawarma<i>Barbeque chicken with melted special cheese</i></span>
+              <b>&#8377;140</b>
+            </li>
+            <li>
+              <span>Jumbo Charcoal Chicken Shawarma<i>Charcoal chicken shawarma served with fries</i></span>
+              <b>&#8377;140</b>
+            </li>
+            <li class="menu__addon">
+              <span>Choice of Sauce<i>Mayonnaise, chipotle, BBQ, cheese, honey mustard, thousand island</i></span>
+              <b>&#8377;20</b>
+            </li>
+          </ul>
+        </section>
+
+        <section class="menu__group reveal" style="--d:.12s">
+          <div class="menu__shot" style="--shot:url(&apos;assets/menu/veg.jpg&apos;)" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use href="#g-skewer"/></svg>
+          </div>
+          <h3 class="menu__title">Veg Shawarma</h3>
+          <ul class="menu__list">
+            <li><span>Veg Shawarma</span><b>&#8377;99</b></li>
+            <li><span>Falafel Shawarma</span><b>&#8377;110</b></li>
+          </ul>
+        </section>
+
+        <section class="menu__group reveal" style="--d:.18s">
+          <div class="menu__shot" style="--shot:url(&apos;assets/menu/fries.jpg&apos;)" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use href="#g-fries"/></svg>
+          </div>
+          <h3 class="menu__title">Fries</h3>
+          <ul class="menu__list">
+            <li><span>Regular Fries</span><b>&#8377;110</b></li>
+            <li><span>Peri Peri Fries</span><b>&#8377;130</b></li>
+            <li>
+              <span>Fries with Chicken<i>Barbeque chicken topped with choice of sauce</i></span>
+              <b>&#8377;199</b>
+            </li>
+          </ul>
+        </section>
+
+        <section class="menu__group reveal" style="--d:.06s">
+          <div class="menu__shot" style="--shot:url(&apos;assets/menu/tea.jpg&apos;)" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use href="#g-cup"/></svg>
+          </div>
+          <h3 class="menu__title">Tea &amp; Coffee</h3>
+          <ul class="menu__list">
+            <li><span>Regular Tea</span><b>&#8377;15</b></li>
+            <li><span>Lemon Tea</span><b>&#8377;15</b></li>
+            <li><span>Black Tea</span><b>&#8377;15</b></li>
+            <li><span>Coffee</span><b>&#8377;15</b></li>
+            <li><span>Ginger Tea</span><b>&#8377;20</b></li>
+            <li><span>Cappuccino</span><b>&#8377;30</b></li>
+            <li><span>Espresso Coffee</span><b>&#8377;30</b></li>
+            <li><span>Chocolate Coffee</span><b>&#8377;35</b></li>
+            <li><span>Hot Chocolate</span><b>&#8377;35</b></li>
+          </ul>
+        </section>
+
+        <section class="menu__group reveal" style="--d:.12s">
+          <div class="menu__shot" style="--shot:url(&apos;assets/menu/shakes.jpg&apos;)" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use href="#g-flame"/></svg>
+          </div>
+          <h3 class="menu__title">Shakes</h3>
+          <ul class="menu__list">
+            <li><span>Tender Coconut</span><b>&#8377;50</b></li>
+            <li><span>Rose Milk</span><b>&#8377;40</b></li>
+            <li><span>Blue Lemon</span><b>&#8377;40</b></li>
+          </ul>
+        </section>
+
+      </div>
+
+      <p class="note reveal">
+        Transcribed from the counter board. That board photo carries a Google timestamp
+        a few years old, so treat these as the last prices we could actually verify and
+        confirm the current ones when you call.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ---------- GALLERY ----------
+       Each tile takes a photograph through --shot. Until a file is dropped into
+       assets/gallery/, the layer simply fails to load and the designed charcoal
+       treatment underneath shows instead — no broken images, no stock filler. -->
+  <section class="band" id="gallery">
+    <div class="shell lane">
+      <p class="eyebrow reveal">Gallery</p>
+      <h2 class="head reveal" style="--d:.05s">Off the coals.</h2>
+
+      <div class="grid">
+        <figure class="shot shot--tall reveal" style="--shot:url('assets/gallery/coals.jpg'); --d:.05s">
+          <svg class="shot__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-coals"/></svg>
+          <figcaption><b>The coals</b><i>Charcoal, glowing, never a flat-top</i></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="--shot:url('assets/gallery/roll.jpg'); --d:.1s">
+          <svg class="shot__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-roll"/></svg>
+          <figcaption><b>The roll</b><i>Closed in front of you</i></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="--shot:url('assets/gallery/spit.jpg'); --d:.15s">
+          <svg class="shot__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-skewer"/></svg>
+          <figcaption><b>The spit</b><i>Carved to order</i></figcaption>
+        </figure>
+
+        <figure class="shot shot--wide reveal" style="--shot:url('assets/gallery/counter.jpg'); --d:.1s">
+          <svg class="shot__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-flame"/></svg>
+          <figcaption><b>The counter</b><i>Gokulam, past eleven at night</i></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="--shot:url('assets/gallery/fries.jpg'); --d:.15s">
+          <svg class="shot__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-fries"/></svg>
+          <figcaption><b>Sides</b><i>Regular, peri peri, loaded</i></figcaption>
+        </figure>
+
+        <figure class="shot reveal" style="--shot:url('assets/gallery/drinks.jpg'); --d:.2s">
+          <svg class="shot__art" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-cup"/></svg>
+          <figcaption><b>Coolers</b><i>Shakes, tea and coffee</i></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <div class="tube" aria-hidden="true"></div>
 
-  <section class="strip">
-    <div class="wrap">
-      <div class="panel panel--bolts reveal">
-        <p class="eyebrow">The hour</p>
-        <h2 class="routed routed--sm">Open when<br>Gokulam isn't.</h2>
-        <p class="body">
-          One in the afternoon until midnight, seven days. When the rest of the
-          street has pulled its shutters down, the sign is still on.
-        </p>
+  <!-- ---------- TESTIMONIALS ---------- -->
+  <section class="band band--rule" id="reviews">
+    <div class="shell lane">
+      <p class="eyebrow reveal">Google reviews</p>
+      <h2 class="head reveal" style="--d:.05s">544 reviews,<br>4.2 stars.</h2>
+
+      <div class="reviews">
+        <article class="score reveal" style="--d:.06s">
+          <div class="score__num">4.2</div>
+          <div class="score__stars" role="img" aria-label="4.2 out of 5 stars">
+            <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="half">&#9733;</span>
+          </div>
+          <p class="score__meta">544 Google reviews</p>
+          <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Gold%20Flame%20Charcoal%20Shawarma%2C%20Vani%20Vilas%20Mohalla%2C%20Gokulam%2C%20Mysuru" target="_blank" rel="noopener">
+            Read them on Google
+          </a>
+        </article>
+
+        <!--
+          Review cards render from the REVIEWS array in site.js, which ships
+          empty on purpose: quoting a customer means quoting them accurately.
+          Paste the real name, rating and text from the Google listing and the
+          cards replace the panel below, styled and animated.
+        -->
+        <div class="reviews__list" id="reviewList">
+          <article class="review review--wide reveal" style="--d:.12s">
+            <h3 class="review__lead">The reviews live on Google.</h3>
+            <p class="review__text">
+              544 of them, averaging 4.2 stars, written by people who actually stood at
+              the counter. We would rather send you to the unedited list than reprint a
+              hand-picked line from it.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Gold%20Flame%20Charcoal%20Shawarma%2C%20Vani%20Vilas%20Mohalla%2C%20Gokulam%2C%20Mysuru" target="_blank" rel="noopener">
+                Read every review
+              </a>
+              <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Gold%20Flame%20Charcoal%20Shawarma%2C%20Vani%20Vilas%20Mohalla%2C%20Gokulam%2C%20Mysuru" target="_blank" rel="noopener">
+                Leave a review
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
 
-  <!-- ---------- THE COUNTER ---------- -->
-  <section class="strip" id="menu">
-    <div class="wrap">
-      <div class="panel panel--bolts reveal">
-        <p class="eyebrow">What the counter runs</p>
-        <h2 class="routed routed--sm">The board.</h2>
-
-        <ul class="tickets">
-          <li class="ticket ticket--hero">
-            <span>Charcoal Chicken Shawarma</span><b>the one to get</b>
-          </li>
-          <li class="ticket"><span>Chicken Shawarma</span></li>
-          <li class="ticket"><span>Charcoal Chicken</span></li>
-          <li class="ticket"><span>French Fries</span></li>
-          <li class="ticket"><span>Samosa</span></li>
-          <li class="ticket"><span>Mojitos &amp; Shakes</span></li>
-        </ul>
-
-        <p class="note">
-          Item prices are not published anywhere we could verify, so none are
-          printed here. Roughly ₹350 for two, per public listings.
-        </p>
+  <!-- ---------- CTA ---------- -->
+  <section class="cta reveal">
+    <div class="ember ember--warm" aria-hidden="true"></div>
+    <div class="shell lane cta__inner">
+      <h2 class="cta__head">Craving charcoal?</h2>
+      <p class="cta__sub">The counter picks up until midnight.</p>
+      <div class="cta-row">
+        <a class="btn btn--solid btn--lg" href="tel:+919845639016">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v4a1 1 0 0 1-1.1 1A16.5 16.5 0 0 1 3.5 5.6 1 1 0 0 1 4.5 4.5z"/></svg>
+          Call to order · 098456 39016
+        </a>
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/919845639016" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.4c.3-.7.6-.7.9-.7h.7c.2 0 .5 0 .7.6l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.3.4-.1.7a7 7 0 0 0 3.2 2.8c.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .6-.4 1.5-1.4 1.8-1 .3-2.4.2-4.5-1a11 11 0 0 1-4-4.4c-.6-1.3-.5-2.6.2-3.4z"/></svg>
+          WhatsApp
+        </a>
       </div>
     </div>
   </section>
@@ -209,52 +498,140 @@
 </main>
 
 
-<!-- ---------- VISIT: the one inverted panel on the page ---------- -->
-<section class="visit reveal" id="visit">
-  <div class="wrap visit__grid">
-    <div>
-      <p class="eyebrow eyebrow--dark">Come to the counter</p>
-      <h2 class="visit__title">39, Gokulam<br>Main Road.</h2>
-      <p class="visit__addr">
-        Vani Vilas Mohalla, Jayalakshmipuram,<br>
-        Mysuru, Karnataka 570002
-      </p>
-    </div>
+<!-- ---------- BRANCHES ----------
+     id="visit" is what the roll's retire fade keys off, so it stays. -->
+<section class="branches" id="visit">
+  <div class="shell">
+    <p class="eyebrow eyebrow--dark reveal">Our branches</p>
+    <h2 class="head head--dark reveal" style="--d:.05s">Two counters<br>in Mysuru.</h2>
 
-    <div class="visit__cols">
-      <div class="visit__col">
-        <h3>Hours</h3>
-        <p>Every day</p>
-        <p><b>1:00 PM – 12:00 AM</b></p>
-      </div>
-      <div class="visit__col">
-        <h3>Call</h3>
-        <p><a href="tel:+919845639016">+91 98456 39016</a></p>
-        <p><a href="tel:+919886634121">+91 98866 34121</a></p>
-      </div>
-      <div class="visit__col">
-        <h3>Delivery</h3>
-        <p><a href="#" rel="noopener">Swiggy</a></p>
-        <p><a href="#" rel="noopener">Zomato</a></p>
-      </div>
+    <div class="branch-grid">
+
+      <article class="branch reveal" style="--d:.08s">
+        <h3 class="branch__name">Gokulam</h3>
+        <p class="branch__addr">
+          Paparam House, 2nd Stage,<br>
+          Vani Vilas Mohalla, Gokulam,<br>
+          Mysuru, Karnataka
+        </p>
+        <dl class="branch__meta">
+          <div><dt>Hours</dt><dd>Every day, 1:00 PM – 12:00 AM</dd></div>
+          <div><dt>Phone</dt><dd>
+            <a href="tel:+919845639016">+91 98456 39016</a><br>
+            <a href="tel:+919886634121">+91 98866 34121</a>
+          </dd></div>
+        </dl>
+        <div class="branch__actions">
+          <a class="btn btn--solid btn--sm" href="tel:+919845639016">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v4a1 1 0 0 1-1.1 1A16.5 16.5 0 0 1 3.5 5.6 1 1 0 0 1 4.5 4.5z"/></svg>
+            Call
+          </a>
+          <a class="btn btn--dark btn--sm" href="https://wa.me/919845639016" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.4c.3-.7.6-.7.9-.7h.7c.2 0 .5 0 .7.6l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.3.4-.1.7a7 7 0 0 0 3.2 2.8c.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .6-.4 1.5-1.4 1.8-1 .3-2.4.2-4.5-1a11 11 0 0 1-4-4.4c-.6-1.3-.5-2.6.2-3.4z"/></svg>
+            WhatsApp
+          </a>
+          <a class="btn btn--dark btn--sm"
+             href="https://maps.app.goo.gl/17CBbEPEJzp6Ddax5"
+             target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Get directions
+          </a>
+        </div>
+      </article>
+
+      <article class="branch reveal" style="--d:.16s">
+        <h3 class="branch__name">Rajiv Nagar</h3>
+        <p class="branch__addr">
+          B 500, 2nd Stage, Devanur Extension,<br>
+          Syed Abdul Rahman Road,<br>
+          Rajiv Nagar, Mysuru, Karnataka
+        </p>
+        <dl class="branch__meta">
+          <div><dt>Hours</dt><dd>Every day, 1:00 PM – 12:00 AM</dd></div>
+          <div><dt>Phone</dt><dd>
+            <a href="tel:+919845639016">+91 98456 39016</a>
+            <em>main counter</em>
+          </dd></div>
+        </dl>
+        <div class="branch__actions">
+          <a class="btn btn--solid btn--sm" href="tel:+919845639016">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v4a1 1 0 0 1-1.1 1A16.5 16.5 0 0 1 3.5 5.6 1 1 0 0 1 4.5 4.5z"/></svg>
+            Call
+          </a>
+          <a class="btn btn--dark btn--sm" href="https://wa.me/919845639016" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.4c.3-.7.6-.7.9-.7h.7c.2 0 .5 0 .7.6l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.3.4-.1.7a7 7 0 0 0 3.2 2.8c.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .6-.4 1.5-1.4 1.8-1 .3-2.4.2-4.5-1a11 11 0 0 1-4-4.4c-.6-1.3-.5-2.6.2-3.4z"/></svg>
+            WhatsApp
+          </a>
+          <a class="btn btn--dark btn--sm"
+             href="https://maps.app.goo.gl/hJUFs7eZscSgf38y7"
+             target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Get directions
+          </a>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
 
 
-<footer class="foot" id="foot">
-  <div class="wrap foot__grid">
-    <div>
+<footer class="foot">
+  <div class="shell foot__grid">
+    <div class="foot__brand">
       <span class="foot__badge"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#gf-badge"/></svg></span>
+      <p class="foot__line">Charcoal shawarma, rolled to order.<br>Gokulam &amp; Rajiv Nagar, Mysuru.</p>
       <p class="foot__rating">4.2 ★ · 544 Google reviews</p>
     </div>
-    <p class="foot__fine">
-      Shawarma · Charcoal Chicken · Fast Food · Shakes · Tea · Mojitos<br>
-      Delivery links are placeholders. Drop in the live Swiggy and Zomato URLs.
-    </p>
+
+    <div class="foot__col">
+      <h3>Order</h3>
+      <p><a href="tel:+919845639016">+91 98456 39016</a></p>
+      <p><a href="tel:+919886634121">+91 98866 34121</a></p>
+      <p><a href="https://wa.me/919845639016" target="_blank" rel="noopener">WhatsApp the counter</a></p>
+      <p><a href="https://www.zomato.com/mysore/gold-flame-gokulam/order" target="_blank" rel="noopener">Order on Zomato</a></p>
+      <p><a href="https://www.swiggy.com/restaurants/mysore/mysore-city/gold-flame-749810/dineout" target="_blank" rel="noopener">Gold Flame on Swiggy</a></p>
+    </div>
+
+    <div class="foot__col">
+      <h3>Find us</h3>
+      <p><a href="https://maps.app.goo.gl/17CBbEPEJzp6Ddax5" target="_blank" rel="noopener">Gokulam on Maps</a></p>
+      <p><a href="https://maps.app.goo.gl/hJUFs7eZscSgf38y7" target="_blank" rel="noopener">Rajiv Nagar on Maps</a></p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Gold%20Flame%20Charcoal%20Shawarma%2C%20Mysuru" target="_blank" rel="noopener">All listings</a></p>
+    </div>
+
+    <div class="foot__col">
+      <h3>Hours</h3>
+      <p>Every day</p>
+      <p><b>1:00 PM – 12:00 AM</b></p>
+      <p class="foot__muted">Shawarma · Falafel · Fries · Tea &amp; Coffee · Shakes</p>
+    </div>
+  </div>
+
+  <div class="shell foot__base">
+    <p>© <span id="year">2026</span> Gold Flame, Mysuru.</p>
+    <nav class="socials" aria-label="Gold Flame elsewhere">
+      <a href="https://www.instagram.com/goldflamemysore" target="_blank" rel="noopener" aria-label="Gold Flame on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a href="https://linktr.ee/Goldflamemysore" target="_blank" rel="noopener" aria-label="All Gold Flame links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16"/><path d="M5 8.5 19 15.5"/><path d="M19 8.5 5 15.5"/></svg>
+        All links
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Gold%20Flame%20Charcoal%20Shawarma%2C%20Vani%20Vilas%20Mohalla%2C%20Gokulam%2C%20Mysuru" target="_blank" rel="noopener" aria-label="Gold Flame on Google Maps">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        Google Maps
+      </a>
+      <a href="https://wa.me/919845639016" target="_blank" rel="noopener" aria-label="Gold Flame on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.4c.3-.7.6-.7.9-.7h.7c.2 0 .5 0 .7.6l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.3.4-.1.7a7 7 0 0 0 3.2 2.8c.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .6-.4 1.5-1.4 1.8-1 .3-2.4.2-4.5-1a11 11 0 0 1-4-4.4c-.6-1.3-.5-2.6.2-3.4z"/></svg>
+        WhatsApp
+      </a>
+    </nav>
   </div>
 </footer>
 
 <script src="scroll3d.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
